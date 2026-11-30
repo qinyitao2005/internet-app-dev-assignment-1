@@ -6,3 +6,15 @@ datasource db {
   provider = "sqlite"
   url      = "file:./dev.db"
 }
+
+model Attendance {
+  id            Int     @id @default(autoincrement())
+  className     String
+  weekNumber    Int
+  studentName   String
+  studentNumber String
+  checkedIn     Boolean @default(false)
+  checkInMethod String?
+
+  @@unique([className, weekNumber, studentNumber])
+}
