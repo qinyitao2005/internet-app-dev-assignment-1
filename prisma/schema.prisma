@@ -8,13 +8,14 @@ datasource db {
 }
 
 model Attendance {
-  id            Int     @id @default(autoincrement())
-  className     String
-  weekNumber    Int
-  studentName   String
-  studentNumber String
-  checkedIn     Boolean @default(false)
-  checkInMethod String?
+  id                 Int     @id @default(autoincrement())
+  className          String
+  weekNumber         Int
+  studentName        String
+  studentNumber      String
+  checkedIn          Boolean @default(false)
+  checkInMethod      String?
+  registrationMethod String  @default("学生填报")
 
   @@unique([className, weekNumber, studentNumber])
 }

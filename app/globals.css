@@ -1,0 +1,152 @@
+body {
+  margin: 0;
+  color: #172b34;
+  font: 1rem/1.6 system-ui, "Microsoft YaHei", sans-serif;
+}
+
+main {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.65rem 0.85rem;
+  border-bottom: 1px solid #d9e0e4;
+  text-align: left;
+}
+
+th {
+  background: #eef4f6;
+}
+
+.registration {
+  margin-bottom: 2rem;
+  padding: 1.25rem;
+  border: 1px solid #d9e0e4;
+  border-radius: 0.75rem;
+}
+
+.registration h2 {
+  margin: 0 0 1rem;
+}
+
+.registration-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.registration-form label {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.registration-form input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #a8bac2;
+  border-radius: 0.375rem;
+  color: inherit;
+  font: inherit;
+}
+
+.registration-actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.registration-actions button {
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 0.375rem;
+  background: #255768;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.registration-actions button:disabled {
+  background: #e4ebed;
+  color: #405862;
+  cursor: wait;
+}
+
+.registration-feedback {
+  margin: 0.75rem 0 0;
+}
+
+.registration-feedback.error {
+  color: #a02735;
+}
+
+.registration-feedback.success {
+  color: #245b47;
+}
+
+@media (max-width: 36rem) {
+  .registration-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.registration-form .check-in-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.registration-form .check-in-toggle input {
+  width: auto;
+  margin: 0;
+}
+
+.registration-actions a,
+.record-actions a {
+  color: #255768;
+}
+
+.record-actions {
+  display: flex;
+  align-items: start;
+  gap: 0.85rem;
+  white-space: nowrap;
+}
+
+.record-delete summary,
+.record-delete-form button {
+  color: #a02735;
+  cursor: pointer;
+}
+
+.record-delete-form {
+  margin-top: 0.35rem;
+}
+
+.record-delete-form button {
+  padding: 0.2rem 0.45rem;
+  border: 1px solid currentColor;
+  border-radius: 0.25rem;
+  background: #fff;
+  font: inherit;
+}

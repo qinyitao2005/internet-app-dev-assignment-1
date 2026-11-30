@@ -1,39 +1,29 @@
 # 上课点名管理
 
-Internet 应用开发作业 1。计划做一个登记课堂签到的小网站，每条记录包含课堂名称、周数、学生姓名、学号、签到状态和签到方式。
+Internet 应用开发作业 1。
 
-## 当前进度
+## 实现技术
 
-开发环境和 SQLite 签到表已建好。项目使用 Next.js 16、TypeScript、Prisma 6 和 SQLite。首页目前显示项目标题。下一步是从数据库读取签到记录并显示列表。
+Next.js 16 和 TypeScript 实现页面与 Server Actions，Prisma 6 负责访问 SQLite。
 
-同一课堂、同一周内，一个学号对应一条记录。新记录默认未签到。标记为已签到时需要填写签到方式。
+在 Windows PowerShell 中，使用 Node.js 24 首次运行时依次执行 `npm.cmd ci`、`npx.cmd prisma migrate deploy`、`npx.cmd prisma generate` 和 `npm.cmd run dev`。打开终端显示的 `Local` 地址。
 
-## 本地运行
+## 实现效果
 
-本项目在 Windows PowerShell 和 Node.js 24 下验证。首次运行时，在项目根目录依次执行下面的命令。
+- 首页显示签到列表，空表时提示「暂无签到记录」。
+- 登记学生后，列表立即出现一条「未签到」记录，刷新后仍能看到。
+- 重复登记、无效周数和空白必填项会提示错误。
+- 从首页登记的记录，登记方式为「学生填报」。
+- 每行可修改学生信息、签到状态和签到方式，也可确认删除该条记录。
 
-```powershell
-npm.cmd ci
-npx.cmd --no-install prisma migrate deploy
-npx.cmd --no-install prisma generate
-npm.cmd run dev
-```
+## 制作流程
 
-打开终端显示的 `Local` 地址，看到「上课点名管理」就说明首页正常启动。按 `Ctrl+C` 可以停止服务。
+1. **跑通老师的部门管理样例。** 新增一个部门，刷新确认记录还在。顺着代码看浏览器怎样提交表单，Next.js 怎样通过 Prisma 写入 SQLite，以及首页怎样读回最新列表。
+2. **从空项目搭建开发环境。** 确定「上课点名管理」为作业选题，安装依赖，配置 Next.js 和 Prisma，验证最小首页可以打开、SQLite 能执行 SQL。
+3. **设计并创建签到表。** 在 [Prisma 模型](prisma/schema.prisma) 中把课堂名称和周数分开存，学号用文本保留前导零。再通过 [建表迁移](prisma/migrations/20261130081025_init_attendance/migration.sql) 创建 `Attendance` 表。同一课堂、同一周、同一学号只能登记一次。新记录默认未签到，标记为已签到时需填写方式。
+4. **接通首页读取。** 在 [Prisma 连接文件](lib/prisma.ts) 创建客户端，让 [首页](app/page.tsx) 用 `prisma.attendance.findMany()` 查询并显示列表。用临时记录验证了空表提示和刷新后的显示。
+5. **先做登记表单。** 在列表上方放课堂名称、周数、姓名和学号四个输入项。先预览输入项和布局，确认后再启用登记按钮。
+6. **接通登记保存。** 将 [登记表单](app/registration-form.tsx) 接到 [服务端操作](app/actions.ts)。提交后先校验输入，再写入 SQLite 并更新列表。实际验证了刷新后记录仍在，重复登记、无效周数和空白姓名会显示提示。
+7. **添加修改和删除。** 在每条记录右侧加操作入口，通过记录编号更新或删除指定行。同时为签到表增加登记方式，原有和新增记录都默认「学生填报」。
 
-## 查看签到表
-
-在项目根目录执行下面的命令。
-
-```powershell
-npx.cmd --no-install prisma migrate status
-npx.cmd --no-install prisma studio
-```
-
-第一条显示 `Database schema is up to date!`，说明迁移已应用。第二条打开 Prisma Studio，点左侧的 `Attendance` 就能查看签到表。空表显示 0 条记录。
-
-数据库文件在本地的 `prisma/dev.db`。从 GitHub 克隆项目后，运行上面的迁移命令即可创建签到表。
-
-## 实现步骤
-
-见 [作业 1 实现攻略](作业1实现攻略.md)。
+制作过程参考了[实现指南（自制）](作业1实现攻略.md)。
