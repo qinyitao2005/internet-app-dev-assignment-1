@@ -6,7 +6,17 @@ Internet 应用开发作业 1。
 
 Next.js 16 和 TypeScript 实现页面与 Server Actions，Prisma 6 负责访问 SQLite。
 
-在 Windows PowerShell 中，使用 Node.js 24 首次运行时依次执行 `npm.cmd ci`、`npx.cmd prisma migrate deploy`、`npx.cmd prisma generate` 和 `npm.cmd run dev`。打开终端显示的 `Local` 地址。
+首次运行使用 Node.js 24，在项目根目录用 Windows PowerShell 执行以下命令。
+
+```powershell
+npm.cmd ci
+'SELECT 1;' | npx.cmd --no-install prisma db execute --stdin --schema prisma/schema.prisma
+npx.cmd --no-install prisma migrate deploy
+npx.cmd --no-install prisma generate
+npm.cmd run dev
+```
+
+第二条先打开本地 SQLite 文件，随后应用建表迁移。启动后打开终端显示的 `Local` 地址。
 
 ## 实现效果
 
